@@ -1,36 +1,126 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mojito Cocktails - GSAP Animation Showcase
 
-## Getting Started
+![Hero Banner](./public/readme/hero.png)
 
-First, run the development server:
+A stunning cocktail website featuring smooth GSAP animations and scroll-triggered effects. Built with Next.js, TypeScript, and GSAP to showcase premium cocktail recipes with an engaging user experience.
+
+![Thumbnail](./public/readme/thumbnail.png)
+
+## ✨ Features
+
+- 🎬 Smooth GSAP scroll animations and transitions
+- 🍹 Interactive cocktail carousel with directional slide animations
+- 📱 Fully responsive design for all devices
+- 🎨 Beautiful masked image effects and parallax scrolling
+- ⚡ Optimized performance with Next.js 16
+- 🎯 TypeScript for type safety
+- 💅 Tailwind CSS for styling
+
+## 🚀 Getting Started
+
+This project uses [Bun](https://bun.sh) as the JavaScript runtime and package manager.
+
+### Prerequisites
+
+Make sure you have Bun installed:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+curl -fsSL https://bun.sh/install | bash
+```
+
+### Installation
+
+1. Clone the repository:
+```bash
+git clone https://github.com/EvansRobbie/Mojito-cocktails-gsap.git
+cd Mojito-cocktails-gsap
+```
+
+2. Install dependencies:
+```bash
+bun install
+```
+
+3. Run the development server:
+```bash
 bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+bun run build
+```
 
-## Learn More
+### Start Production Server
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+bun start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Code Quality
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Lint**: `bun run lint`
+- **Format**: `bun run format`
 
-## Deploy on Vercel
+## 🛠️ Tech Stack
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Framework**: [Next.js 16](https://nextjs.org)
+- **Runtime**: [Bun](https://bun.sh)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **Animations**: [GSAP](https://gsap.com/) with ScrollTrigger
+- **Linting/Formatting**: [Biome](https://biomejs.dev/)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📁 Project Structure
+
+```
+src/
+├── app/
+│   ├── globals.css      # Global styles
+│   ├── layout.tsx       # Root layout
+│   └── page.tsx         # Home page
+├── components/
+│   ├── about-us.tsx     # About section
+│   ├── art.tsx          # Art section with masked images
+│   ├── cocktails.tsx    # Cocktail list section
+│   ├── hero.tsx         # Hero section with video
+│   ├── menu.tsx         # Interactive carousel
+│   └── navs/
+│       └── navbar.tsx   # Navigation bar
+└── _data/
+    └── data.ts          # Cocktail data and content
+```
+
+## 🎨 Key Features Explained
+
+### Directional Carousel
+The cocktail carousel features smart directional animations - images slide from right to left when clicking "Next" and from left to right when clicking "Previous", creating a natural browsing experience.
+
+### GSAP Animations
+- Scroll-triggered parallax effects
+- Smooth text reveals with SplitText
+- Masked image transitions
+- Staggered element animations
+
+### Responsive Design
+Optimized for all screen sizes with mobile-first approach and adaptive layouts.
+
+## 📸 Screenshots
+
+![JSM Pro](./public/readme/jsmpro.png)
+![VideoKit](./public/readme/videokit.png)
+
+## 🤝 Contributing
+
+Contributions are welcome! Feel free to open issues or submit pull requests.
+
+## 📝 License
+
+This project is open source and available under the MIT License.
+
+## 🙏 Credits
+
+Design inspired by modern cocktail bar aesthetics with premium attention to detail.
