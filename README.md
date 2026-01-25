@@ -4,8 +4,6 @@
 
 A stunning cocktail website featuring smooth GSAP animations and scroll-triggered effects. Built with Next.js, TypeScript, and GSAP to showcase premium cocktail recipes with an engaging user experience.
 
-![Thumbnail](./public/readme/thumbnail.png)
-
 ## ✨ Features
 
 - 🎬 Smooth GSAP scroll animations and transitions
@@ -107,11 +105,6 @@ The cocktail carousel features smart directional animations - images slide from 
 
 ### Responsive Design
 Optimized for all screen sizes with mobile-first approach and adaptive layouts.
-
-## 📸 Screenshots
-
-![JSM Pro](./public/readme/jsmpro.png)
-![VideoKit](./public/readme/videokit.png)
 
 ## 🤝 Contributing
 
