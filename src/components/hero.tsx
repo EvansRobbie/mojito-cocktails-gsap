@@ -12,43 +12,43 @@ import { useMediaQuery } from 'react-responsive';
 const Hero = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const isMobile = useMediaQuery({ maxWidth: 767 });
-  useLayoutEffect(() => {
-    const startValue = isMobile ? 'top 50%' : 'center 60%';
-    const endValue = isMobile ? '120% top' : 'bottom top';
+  // useLayoutEffect(() => {
+  //   const startValue = isMobile ? 'top 50%' : 'center 60%';
+  //   const endValue = isMobile ? '120% top' : 'bottom top';
 
-    const video = videoRef.current;
-    if (!video) return;
+  //   const video = videoRef.current;
+  //   if (!video) return;
 
-    let ctx = gsap.context(() => {
-      const setupAnimation = () => {
-        const videoDuration = video.duration;
+  //   let ctx = gsap.context(() => {
+  //     const setupAnimation = () => {
+  //       const videoDuration = video.duration;
 
-        gsap.timeline({
-          scrollTrigger: {
-            trigger: 'video',
-            start: startValue,
-            end: endValue,
-            pin: true,
-            scrub: true,
-            onUpdate: (self) => {
-              video.currentTime = self.progress * videoDuration;
-            },
-          },
-        });
-      };
+  //       gsap.timeline({
+  //         scrollTrigger: {
+  //           trigger: 'video',
+  //           start: startValue,
+  //           end: endValue,
+  //           pin: true,
+  //           scrub: true,
+  //           onUpdate: (self) => {
+  //             video.currentTime = self.progress * videoDuration;
+  //           },
+  //         },
+  //       });
+  //     };
 
-      // Check if metadata is already loaded
-      if (video.readyState >= 1) {
-        setupAnimation();
-      } else {
-        video.addEventListener('loadedmetadata', setupAnimation, {
-          once: true,
-        });
-      }
-    }, document);
+  //     // Check if metadata is already loaded
+  //     if (video.readyState >= 1) {
+  //       setupAnimation();
+  //     } else {
+  //       video.addEventListener('loadedmetadata', setupAnimation, {
+  //         once: true,
+  //       });
+  //     }
+  //   }, document);
 
-    return () => ctx.revert();
-  }, []);
+  //   return () => ctx.revert();
+  // }, []);
   useGSAP(() => {
     const heroSplit = new SplitText('.title', { type: 'chars, words' });
     const paragraphSplit = new SplitText('.subtitle', { type: 'lines' });
@@ -81,6 +81,37 @@ const Hero = () => {
       })
       .to('.right-leaf', { y: 200 }, 0)
       .to('.left-leaf', { y: -200 }, 0);
+
+    const startValue = isMobile ? 'top 50%' : 'center 60%';
+    const endValue = isMobile ? '120% top' : 'bottom top';
+
+    const video = videoRef.current;
+    if (!video) return;
+    const setupAnimation = () => {
+      const videoDuration = video.duration;
+
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: 'video',
+          start: startValue,
+          end: endValue,
+          pin: true,
+          scrub: true,
+          onUpdate: (self) => {
+            video.currentTime = self.progress * videoDuration;
+          },
+        },
+      });
+    };
+
+    // Check if metadata is already loaded
+    if (video.readyState >= 1) {
+      setupAnimation();
+    } else {
+      video.addEventListener('loadedmetadata', setupAnimation, {
+        once: true,
+      });
+    }
   }, []);
   return (
     <>
