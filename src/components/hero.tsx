@@ -1,13 +1,13 @@
 'use client';
-import Image from 'next/image';
 import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
 import { SplitText } from 'gsap/all';
+import Image from 'next/image';
 import Link from 'next/link';
+import { useRef } from 'react';
+import { useMediaQuery } from 'react-responsive';
 import leftLeaf from '../../public/images/hero-left-leaf.png';
 import rightLeaf from '../../public/images/hero-right-leaf.png';
-import gsap from 'gsap';
-import { useLayoutEffect, useRef } from 'react';
-import { useMediaQuery } from 'react-responsive';
 
 const Hero = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
