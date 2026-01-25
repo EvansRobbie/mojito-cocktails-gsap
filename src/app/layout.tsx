@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/navs/navbar';
 import GsapProvider from '@/components/gsap-provider';
+import Contact from '@/components/navs/footer';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -32,6 +33,7 @@ export default function RootLayout({
         <GsapProvider />
         <Navbar />
         <main className='min-h-svh overflow-x-clip'>{children}</main>
+        <Contact />
       </body>
     </html>
   );

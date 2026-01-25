@@ -11,6 +11,7 @@ import gsap from 'gsap';
 
 const Menu = () => {
   const [currentIndex, setCurrentIndex] = React.useState(0);
+  const [direction, setDirection] = React.useState(1); // 1 for next (right to left), -1 for previous (left to right)
   const containerRef = React.useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
@@ -23,7 +24,7 @@ const Menu = () => {
       '.cocktail img',
       {
         opacity: 0,
-        xPercent: -100,
+        xPercent: direction === 1 ? -100 : 100, // Start from left if going next, from right if going previous
       },
       {
         opacity: 1,
@@ -75,10 +76,13 @@ const Menu = () => {
         x: 10,
         y: -100,
       });
-  }, [currentIndex]);
+  }, [currentIndex, direction]);
   const totalCocktails = sliderLists.length;
-  const goToSlide = (index: number) => {
+  const goToSlide = (index: number, navDirection?: number) => {
     const newIndex = (index + totalCocktails) % totalCocktails;
+    if (navDirection !== undefined) {
+      setDirection(navDirection);
+    }
     setCurrentIndex(newIndex);
   };
 
@@ -104,7 +108,10 @@ const Menu = () => {
           return (
             <button
               key={cocktail.id}
-              onClick={() => goToSlide(i)}
+              onClick={() => {
+                const navDir = i > currentIndex ? 1 : -1;
+                goToSlide(i, navDir);
+              }}
               className={` ${isActive ? 'text-white border-white' : 'text-white/50 border-white/50'}`}
             >
               {cocktail.name}
@@ -115,7 +122,7 @@ const Menu = () => {
       <div className='content'>
         <div className='arrows'>
           <button
-            onClick={() => goToSlide(currentIndex - 1)}
+            onClick={() => goToSlide(currentIndex - 1, -1)}
             aria-label='Previous Cocktail'
             className='text-left'
           >
@@ -127,7 +134,7 @@ const Menu = () => {
             />
           </button>
           <button
-            onClick={() => goToSlide(currentIndex + 1)}
+            onClick={() => goToSlide(currentIndex + 1, 1)}
             aria-label='Next Cocktail'
             className='text-left'
           >
