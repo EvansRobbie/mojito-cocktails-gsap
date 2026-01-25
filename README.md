@@ -123,4 +123,4 @@ This project is open source and available under the MIT License.
 
 ## 🙏 Credits
 
-Design inspired by modern cocktail bar aesthetics with premium attention to detail.
+This project is based on a tutorial by [JavaScript Mastery](https://www.youtube.com/@javascriptmastery) - a fantastic resource for learning modern web development. Special thanks to them for creating such high-quality educational content!
