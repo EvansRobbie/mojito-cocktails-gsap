@@ -1,37 +1,37 @@
-'use client';
-import { navLinks } from '@/_data/data';
-import Image from 'next/image';
-import Link from 'next/link';
+"use client";
+import { navLinks } from "@/_data/data";
+import Image from "next/image";
+import Link from "next/link";
 
-import logo from '../../../public/images/logo.png';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
+import logo from "../../../public/images/logo.png";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 
 const Navbar = () => {
   useGSAP(() => {
     const navTween = gsap.timeline({
       scrollTrigger: {
-        trigger: 'header',
-        start: 'bottom top',
+        trigger: "header",
+        start: "bottom top",
       },
     });
     navTween.fromTo(
-      'header',
-      { backgroundColor: 'transparent' },
+      "header",
+      { backgroundColor: "transparent" },
       {
-        backgroundColor: '#00000050',
+        backgroundColor: "#00000050",
         duration: 1,
-        ease: 'power1.inOut',
-        backgroundFilter: 'blur(10px)',
+        ease: "power1.inOut",
+        backgroundFilter: "blur(10px)",
       },
     );
   }, []);
   return (
-    <header className=''>
-      <nav className=''>
+    <header className="">
+      <nav className="">
         <div>
-          <Link href='#home' className='flex items-center gap-2'>
-            <Image src={logo} alt='Logo' />
+          <Link href="#home" className="flex items-center gap-2">
+            <Image src={logo} alt="Logo" />
             <p>Velvet Pour</p>
           </Link>
           <ul>
