@@ -4,7 +4,6 @@ export default function Home() {
   return (
     <div className=''>
       <Hero />
-      <div className="h-dvh bg-black"></div>
     </div>
   );
 }
