@@ -1,3 +1,7 @@
+import drinkImge1 from '../../public/images/drink1.png';
+import drinkImge2 from '../../public/images/drink2.png';
+import drinkImge3 from '../../public/images/drink3.png';
+import drinkImge4 from '../../public/images/drink4.png';
 const navLinks = [
   {
     id: 'cocktails',
@@ -138,7 +142,7 @@ const sliderLists = [
   {
     id: 1,
     name: 'Classic Mojito',
-    image: '/images/drink1.png',
+    image: drinkImge1,
     title: 'Simple Ingredients, Bold Flavor',
     description:
       'Made with tequila, lime juice, and orange liqueur, the Margarita is easy to make and full of character. Add a salted rim for the perfect drink on summer nights.',
@@ -146,7 +150,7 @@ const sliderLists = [
   {
     id: 2,
     name: 'Raspberry Mojito',
-    image: '/images/drink2.png',
+    image: drinkImge2,
     title: 'A Zesty Classic That Never Fails',
     description:
       'The Margarita is a classic that balances tangy lime, smooth tequila, and a touch of sweetness. Shaken, frozen, or on the rocks—it’s always crisp & refreshing.',
@@ -154,7 +158,7 @@ const sliderLists = [
   {
     id: 3,
     name: 'Violet Breeze',
-    image: '/images/drink3.png',
+    image: drinkImge3,
     title: 'Simple Ingredients, Bold Flavor',
     description:
       'Made with tequila, lime juice, and orange liqueur, the Margarita is easy to make and full of character. Add a salted rim for the perfect drink on summer nights.',
@@ -162,7 +166,7 @@ const sliderLists = [
   {
     id: 4,
     name: 'Curacao Mojito',
-    image: '/images/drink4.png',
+    image: drinkImge4,
     title: 'Crafted With Care, Poured With Love',
     description:
       "Each cocktail is made with fresh ingredients and a passion for perfecting every pour, whether you're celebrating or simply relaxing.",
